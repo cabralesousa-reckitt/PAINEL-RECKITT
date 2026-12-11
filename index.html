@@ -663,7 +663,7 @@ tr.fic-miss td{background:#fff8ee}tr.fic-miss td:first-child{box-shadow:inset 3p
   </div>
   <div class="spacer"></div>
   <label class="hsearch" title="Buscar cliente em todo o painel (atalho: /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="hsearch" data-f="cli" type="search" placeholder="Buscar cliente, código ou CNPJ" autocomplete="off" aria-label="Buscar cliente"><kbd>/</kbd></label>
-  <div class="ctx" title="Posição dos dados de vendas e hora da última atualização do painel">Atualizado em <b class="qupd">11/12/2026 às 10:53</b> · Vendas até <b class="qpos">11/12/2026</b></div>
+  <div class="ctx" title="Posição dos dados de vendas e hora da última atualização do painel">Atualizado em <b class="qupd">11/12/2026 às 10:55</b> · Vendas até <b class="qpos">11/12/2026</b></div>
   <div class="tools">
     <div class="qseg" role="group" aria-label="Trimestre"><button type="button" data-q="Q1">Q1'26</button><button type="button" data-q="Q2">Q2'26</button><button type="button" data-q="Q3">Q3'26</button><button type="button" data-q="Q4" class="on">Q4'26</button></div>
     <select id="q-filter" class="sr-only" tabindex="-1" aria-hidden="true" title="Trimestre">
@@ -703,7 +703,7 @@ tr.fic-miss td{background:#fff8ee}tr.fic-miss td:first-child{box-shadow:inset 3p
 <button data-v="semvenda" title="Clientes s/ Venda"><span class="ico"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M17 8l5 5M22 8l-5 5"/></svg></span><span class="lbl">Clientes s/ Venda</span><span class="bdg" data-badge="semvenda"></span></button>
 <button data-v="clientes" title="MSL por Cliente"><span class="ico"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg></span><span class="lbl">MSL por Cliente</span><span class="bdg" data-badge="clientes"></span></button>
 </nav>
-  <div class="side-foot"><div class="sf-k">Posição dos dados</div><div class="sf-v qpos">11/12/2026</div><div class="sf-s">Atualizado em <span class="qupd">11/12/2026 às 10:53</span></div><div class="sf-s">Programa Reckitt · Cabral &amp; Sousa</div></div>
+  <div class="side-foot"><div class="sf-k">Posição dos dados</div><div class="sf-v qpos">11/12/2026</div><div class="sf-s">Atualizado em <span class="qupd">11/12/2026 às 10:55</span></div><div class="sf-s">Programa Reckitt · Cabral &amp; Sousa</div></div>
   <button id="pwa-install" class="pwa-btn" style="display:none">Instalar app</button>
 </aside>
 
@@ -713,7 +713,7 @@ tr.fic-miss td{background:#fff8ee}tr.fic-miss td:first-child{box-shadow:inset 3p
  <section class="view on" id="v-geral">
    <div class="vg-head">
      <div><div class="eyebrow">Inteligência Comercial · Reckitt</div><h1 class="page">Visão Geral</h1>
-       <p class="sub">Acompanhe os principais indicadores do programa Reckitt, atualizado em <b class="qupd">11/12/2026 às 10:53</b>, com vendas até <b class="qpos">11/12/2026</b>. Use o período e os filtros para detalhar; os filtros valem para todas as abas.</p></div>
+       <p class="sub">Acompanhe os principais indicadores do programa Reckitt, atualizado em <b class="qupd">11/12/2026 às 10:55</b>, com vendas até <b class="qpos">11/12/2026</b>. Use o período e os filtros para detalhar; os filtros valem para todas as abas.</p></div>
      <div class="vg-quick">
        <div class="period"><button id="per-prev" onclick="stepPer(-1)" title="Período anterior" aria-label="Período anterior">‹</button><select data-per aria-label="Período"></select><button id="per-next" onclick="stepPer(1)" title="Próximo período" aria-label="Próximo período">›</button></div>
        <select data-f="ger" aria-label="Gerência"></select>
@@ -863,6 +863,7 @@ tr.fic-miss td{background:#fff8ee}tr.fic-miss td:first-child{box-shadow:inset 3p
    <div class="eyebrow">Cobertura Geográfica</div>
    <h1 class="page">Cidades Atendidas — Reckitt</h1>
    <p class="sub">Área de atuação da Cabral &amp; Sousa com o portfólio Reckitt na Bahia. Em verde, os municípios atendidos.</p>
+   <div class="filters" id="city-filters"><select id="city-fil" data-f="fil" aria-label="Filial"></select><button class="clr" type="button" onclick="setF('fil','')">Limpar</button></div>
    <div class="kpis" id="city-kpis"></div>
    <div class="month-cards" id="city-month-cards"></div>
    <div class="mtoggle" id="city-mtoggle">
@@ -1168,14 +1169,14 @@ function setF(k,v){
 function setGer(v){setF('ger',v);}
 function clearFilters(){GER=SUP=RCAF=CLIQ=SEGF=FILF='';refreshAll();}
 function refreshAll(){
-  syncFilterUI(); renderVG(); renderRcaMonthCards(); renderRcaTree(); renderSemVenda(); initCliFilters(); applyCli(); renderPremiado(); renderExclusivos(); MOD_KEYS.forEach(modRefresh); applyGerAvisos(); updateGerBadge(); updateNavBadges();
+  syncFilterUI(); renderVG(); renderRcaMonthCards(); renderRcaTree(); renderSemVenda(); initCliFilters(); applyCli(); renderPremiado(); renderExclusivos(); renderCityTab(); MOD_KEYS.forEach(modRefresh); applyGerAvisos(); updateGerBadge(); updateNavBadges();
 }
 function renderVG(){renderGeral();renderFormulaSum();renderRcaSum();renderCitySum();renderSkuSum();renderSvSum();renderPremiadoSum();renderAlerts();}
 function updateGerBadge(){
   const host=document.getElementById('ger-badge-host'); if(!host)return; const a=activeF(); host.className='gchips no-print';
   host.innerHTML=a.length?`<span class="lab">Filtros ativos:</span>${a.map(f=>`<span class="chip">${f[1]}: ${esc(f[2])}<button class="x" title="Remover filtro" onclick="setF('${f[0]}','')">×</button></span>`).join('')}<button class="clr-all" onclick="clearFilters()">Limpar tudo</button>`:'';
 }
-const TAB_SUP={formula:[],cidades:[],sku:[],rca:['ger','sup','rca'],semvenda:['ger','sup','rca','cli','fil'],premiado:['ger','sup','rca','cli','seg','fil'],exclusivos:['ger','sup','rca','cli'],roteiro:['ger','sup','rca','cli'],top20:['ger','sup','rca','cli','fil'],clientes:['ger','sup','rca','cli','seg','fil']};
+const TAB_SUP={formula:[],cidades:['fil'],sku:[],rca:['ger','sup','rca'],semvenda:['ger','sup','rca','cli','fil'],premiado:['ger','sup','rca','cli','seg','fil'],exclusivos:['ger','sup','rca','cli'],roteiro:['ger','sup','rca','cli'],top20:['ger','sup','rca','cli','fil'],clientes:['ger','sup','rca','cli','seg','fil']};
 function applyGerAvisos(){
   Object.entries(TAB_SUP).forEach(([v,sup])=>{
     const sec=document.getElementById('v-'+v); if(!sec)return;
@@ -1926,12 +1927,15 @@ function renderMetas(){
 
 let cityMonth=-1; // -1 trimestre, 0 jun, 1 jul, 2 ago
 let MESES_CID=['Julho','Agosto','Setembro'];
+const cityList=()=>FILF?CIDADES.cidades.filter(c=>inF(FILF,filKey(c))):CIDADES.cidades;
+function renderCityTab(){renderCitySide(); renderBahiaMap(); renderCityAlerta(); if(window._cityDraw)window._cityDraw();}
 function cityFat(c){const d=CIDADES.detalhe[c]||{fat:0,fat_m:[0,0,0]}; return cityMonth<0?d.fat:(d.fat_m?d.fat_m[cityMonth]:0);}
 function cityPos(c){const d=CIDADES.detalhe[c]||{pos:0,pos_m:[0,0,0]}; return cityMonth<0?d.pos:(d.pos_m?d.pos_m[cityMonth]:0);}
-function cityTotFat(){return cityMonth<0?CIDADES.tot_fat:CIDADES.tot_fat_m[cityMonth];}
-function cityTotPos(){return cityMonth<0?CIDADES.tot_pos:CIDADES.tot_pos_m[cityMonth];}
-function cityComAtend(){return CIDADES.cidades.filter(c=>cityFat(c)>0).length;}
-function citySemAtend(){return CIDADES.total_cabral-cityComAtend();}
+function cityTotFat(){if(FILF)return cityList().reduce((s,c)=>s+(cityFat(c)||0),0); return cityMonth<0?CIDADES.tot_fat:CIDADES.tot_fat_m[cityMonth];}
+function cityTotPos(){if(FILF)return cityList().reduce((s,c)=>s+(cityPos(c)||0),0); return cityMonth<0?CIDADES.tot_pos:CIDADES.tot_pos_m[cityMonth];}
+function cityComAtend(){return cityList().filter(c=>cityFat(c)>0).length;}
+function cityBaseN(){return FILF?cityList().length:CIDADES.total_cabral;}
+function citySemAtend(){return cityBaseN()-cityComAtend();}
 function periodoLabel(){return cityMonth<0?'trimestre':MESES_CID[cityMonth];}
 // map feature name (accented) -> detalhe key
 let _cityKeyMap=null;
@@ -1955,7 +1959,7 @@ function initCityMonthToggle(){
 }
 
 function renderCityMonthCards(names){
-  const L=names||CIDADES.cidades;
+  const L=names||cityList();
   const el=document.getElementById('city-month-cards'); if(!el)return;
   el.innerHTML=MESES_CID.map((m,i)=>{
     if(i>=Q_CFG[QTR].ativos) return `<div class="mcard"><div class="ml">${m}</div><div class="mf">—</div><div class="mp">sem vendas no período ainda</div></div>`;
@@ -1970,7 +1974,7 @@ function renderCityMonthCards(names){
 }
 function renderCityAlerta(){
   const el=document.getElementById('city-alerta'); if(!el)return;
-  const nunca=CIDADES.cidades.filter(c=>!(CIDADES.detalhe[c].fat>0)).sort();
+  const nunca=cityList().filter(c=>!(CIDADES.detalhe[c].fat>0)).sort();
   if(!nunca.length){el.innerHTML='';return;}
   el.innerHTML=`
     <div class="alerta">
@@ -1988,7 +1992,7 @@ function renderCitySide(){
   const el=document.getElementById('city-side'); if(!el)return;
   const att=CIDADES.total_cabral, total=CIDADES.total_bahia;
   const pct=(att/total*100).toFixed(0);
-  const rank=CIDADES.cidades
+  const rank=cityList()
     .map(c=>({nm:c,fat:cityFat(c),pos:cityPos(c)}))
     .filter(c=>c.fat>0)
     .sort((a,b)=>b.fat-a.fat);
@@ -2006,7 +2010,7 @@ function renderCitySide(){
     <div class="cs-mini">
       <div class="cs-mi"><span>Faturamento</span><b>${F(cityTotFat())}</b></div>
       <div class="cs-mi"><span>Positivação</span><b>${NUM(cityTotPos())} cli</b></div>
-      <div class="cs-mi"><span>Base atendida</span><b>${NUM(cityComAtend())} de ${NUM(CIDADES.total_cabral)}</b></div>
+      <div class="cs-mi"><span>Base atendida</span><b>${NUM(cityComAtend())} de ${NUM(cityBaseN())}</b></div>
       <div class="cs-mi"><span>Sem atendimento</span><b>${NUM(citySemAtend())}</b></div>
     </div>
     <div class="rk-head">Ranking de cidades · faturamento (${esc(periodoLabel())})</div>
@@ -2182,7 +2186,7 @@ function renderBahiaMap(){
     return d;
   }
   function clsFor(f){
-    if(!f.properties.att) return 'map-fora';           // fora da base = branco
+    if(!f.properties.att||(FILF&&!inF(FILF,filKey(f.properties.nome)))) return 'map-fora';           // fora da base = branco
     if(featNunca(f)) return 'map-nunca';          // nunca atendida (alerta) = destaque
     return cityMapFat(f)>0 ? 'map-att' : 'map-semat';   // com/sem compra no período
   }
@@ -2200,6 +2204,7 @@ function renderBahiaMap(){
       const f=feats[+p.dataset.i];
       if(!hint)return;
       if(!f.properties.att){hint.textContent=`${f.properties.nome} — Fora da área de atuação`;return;}
+      if(FILF&&!inF(FILF,filKey(f.properties.nome))){hint.textContent=`${f.properties.nome} — ${filLbl(filKey(f.properties.nome))} (fora do filtro)`;return;}
       const c=f.properties.nome, fat=cityFatByName(c), pos=cityPosByName(c);
       if(featNunca(f)){hint.innerHTML=QTR!=='Q4'?`<b style="color:var(--bad)">⚠ ${esc(c)} — NUNCA atendida no ${Q_LABEL[QTR]}</b>`:`<b style="color:var(--bad)">⚠ ${esc(c)} — sem compra no Q4'2026 (até ${Q_CFG.Q4.pos})</b>`;return;}
       if(fat>0) hint.textContent=`${c} — Atendida · ${F(fat)}${pos>0?' · '+NUM(pos)+' clientes':''} (${periodoLabel()})`;
@@ -2219,13 +2224,13 @@ function renderCityList(){
   const inp=document.getElementById('city-busca');
   const draw=()=>{
     const q=norm(inp?inp.value:'');
-    const list=CIDADES.cidades.filter(c=>!q||norm(c).includes(q))
+    const list=cityList().filter(c=>!q||norm(c).includes(q))
       .map(c=>({nm:c,fat:cityFat(c),pos:cityPos(c)}))
       .sort((a,b)=>b.fat-a.fat);
     document.getElementById('city-count').textContent=NUM(list.length); paintK(list); renderCityMonthCards(list.map(c=>c.nm));
     const el=document.getElementById('city-list');
     el.innerHTML=list.length?list.map(c=>`<div class="city-chip2">
-        <div class="cc-nm"><span class="uf">${esc(CIDADES.uf)}</span>${esc(c.nm)}</div>
+        <div class="cc-nm"><span class="uf">${esc(CIDADES.uf)}</span>${esc(c.nm)}<span style="font-size:10.5px;color:var(--ink3);font-weight:500;margin-left:6px">${filLbl(filKey(c.nm))}</span></div>
         <div class="cc-mt"><span class="cc-f">${c.fat>0?F(c.fat):'—'}</span><span class="cc-p">${c.pos>0?NUM(c.pos)+' cli':'—'}</span></div>
       </div>`).join(''):`<div class="city-empty">Nenhuma cidade encontrada.</div>`;
   };
